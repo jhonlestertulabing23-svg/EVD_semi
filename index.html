@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Submit Data to Google Sheet</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f0f0f0; /* Light gray background */
+            background-image: url('your-background-image.jpg'); /* Replace with your image URL */
+            background-size: cover; /* Cover the entire body */
+            background-repeat: no-repeat; /* Prevent image from repeating */
+        }
+        .container {
+            width: 500px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.8); /* Add a semi-transparent white background to the container */
+            padding: 20px;
+            border-radius: 10px;
+        }
+        input[type=text], input[type=number], button {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .success {
+            color: green;
+            margin-top: 10px;
+        }
+        .error {
+            color: red;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Submit Data to Google Sheet</h2>
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required>
+        <label for="score">Score:</label>
+        <input type="number" id="score" name="score" required>
+        <button onclick="submitData()">Submit</button>
+        <div id="status" class="status"></div>
+    </div>
+
+    <script>
+        function submitData() {
+            var name = document.getElementById('name').value;
+            var score = document.getElementById('score').value;
+            
+            // Validate input
+            if (!name || !score) {
+                document.getElementById('status').innerText = 'Please fill in all fields.';
+                document.getElementById('status').className = 'error';
+                return;
+            }
+
+            var data = {
+                name: name,
+                score: score
+            };
+
+            // Replace with your actual Google Apps Script Web App URL
+            var scriptURL = 'https://script.google.com/macros/s/AKfycbwB508fTLOQfYHLr47mxFdkQCyGAbf4qTyrERT5aOxntkqtors2q444ghvv0I0GHKdRpQ/exec';  
+
+            fetch(scriptURL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => {
+                document.getElementById('status').innerText = 'Data saved successfully!';
+                document.getElementById('status').className = 'success';
+                document.getElementById('name').value = ''; // Clear the name field
+                document.getElementById('score').value = ''; // Clear the score field
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                document.getElementById('status').innerText = 'Error: ' + error;
+                document.getElementById('status').className = 'error';
+            });
+        }
+    </script>
+</body>
+</html>
